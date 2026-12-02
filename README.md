@@ -35,7 +35,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: added after submission
+- Solution URL: [Meet landing page on Frontend Mentor](https://www.frontendmentor.io/solutions/meet-landing-page-with-css-grid-display-contents-and-sass-4xCT6tiaHu)
 - Repository URL: [github.com/Avi-E-Koenig/meet-landing-page](https://github.com/Avi-E-Koenig/meet-landing-page)
 - Live Site URL: [avi-e-koenig.github.io/meet-landing-page](https://avi-e-koenig.github.io/meet-landing-page/)
 
