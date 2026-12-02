@@ -1,0 +1,33 @@
+// Values from the Figma design system. Compile-time only.
+$white: #fafafa;
+$cyan-300: #8fe3f9;
+$cyan-500: #71c0d4; // button hover
+$cyan-600: #4d96a9;
+$purple-300: #d9b8ff;
+$purple-500: #b18bdd; // button hover
+$purple-600: #855fb1;
+$slate-300: #d1d1df;
+$slate-600: #87879d;
+$slate-900: #28283d;
+
+$font: "Red Hat Display", sans-serif;
+$medium: 500;
+$black: 900;
+
+$space-50: 0.25rem;
+$space-200: 1rem;
+$space-300: 1.5rem;
+$space-400: 2rem;
+$space-500: 2.5rem;
+$space-600: 3rem;
+$space-700: 3.5rem;
+$space-800: 4rem;
+$space-900: 4.5rem;
+$space-1000: 5rem;
+$space-1400: 7rem;
+
+$radius: 0.5rem;
+
+// em, so the layout also responds to the user's default font size
+$bp-tablet: 40em; // 640px
+$bp-desktop: 64em; // 1024px

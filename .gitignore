@@ -14,3 +14,7 @@
 # Avoid your project being littered with annoying .DS_Store files!
 .DS_Store
 .prettierignore
+
+# Sass build: dependencies and compiled CSS (built by the deploy workflow)
+/node_modules
+/css

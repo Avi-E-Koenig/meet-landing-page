@@ -1,0 +1,55 @@
+@use "tokens" as *;
+
+// The photo sits under a 90% cyan layer, as in Figma
+@mixin photo($size) {
+  background-image:
+    linear-gradient(rgba($cyan-600, 0.9) 0 0),
+    url("../assets/#{$size}/image-footer.jpg");
+}
+
+.cta__step {
+  position: relative; // paints the circle above the photo
+  margin-bottom: -1.75rem; // half the circle
+}
+
+.cta__banner {
+  padding: $space-800 $space-400;
+  color: $white;
+  background: $cyan-600 center / cover;
+  @include photo("mobile");
+
+  h2 {
+    color: inherit;
+  }
+
+  @media (min-width: $bp-tablet) {
+    @include photo("tablet");
+  }
+
+  @media (min-width: $bp-desktop) {
+    padding: $space-1400 $space-1000;
+    @include photo("desktop");
+  }
+}
+
+.cta__content {
+  display: grid;
+  justify-items: center;
+  gap: $space-300;
+  max-width: 31.5rem; // 504px
+  margin-inline: auto;
+  text-align: center;
+
+  @media (min-width: $bp-desktop) {
+    grid-template-columns: 1fr 22.1875rem minmax(auto, 16rem); // 355px, up to 256px
+    justify-items: start;
+    align-items: start;
+    gap: $space-400;
+    max-width: 70rem; // 1120px
+    text-align: left;
+
+    .button {
+      justify-self: end;
+    }
+  }
+}

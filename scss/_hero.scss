@@ -1,0 +1,98 @@
+@use "tokens" as *;
+
+.site-header {
+  display: flex;
+  justify-content: center;
+  padding-top: $space-600;
+
+  @media (min-width: $bp-desktop) {
+    padding-top: $space-1000;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(
+    0,
+    1fr
+  ); // the wide faces row must not stretch it
+  justify-items: center;
+  gap: $space-600;
+  padding: $space-800 $space-400 $space-400;
+  overflow: hidden; // the faces run off both edges on purpose
+
+  @media (min-width: $bp-tablet) {
+    gap: $space-900;
+    padding-bottom: $space-800;
+  }
+
+  @media (min-width: $bp-desktop) {
+    grid-template-columns: minmax(0, 1fr) 28rem minmax(0, 1fr);
+    column-gap: clamp(2rem, 8.9vw, 8rem); // 128px at 1440px
+    min-height: 30.5rem; // 360px of content plus padding
+    padding-inline: 0;
+  }
+}
+
+// One row above the text; on desktop the wrapper disappears and each image
+// becomes a grid item on its own side of the text.
+.hero__faces {
+  display: flex;
+  justify-self: stretch;
+  justify-content: center;
+  gap: 1.0625rem; // 17px
+
+  @media (min-width: $bp-tablet) {
+    gap: $space-400;
+  }
+
+  @media (min-width: $bp-desktop) {
+    display: contents;
+  }
+}
+
+.hero__face-group {
+  flex-shrink: 0;
+  width: 13rem; // 208px
+  max-width: none;
+  height: auto;
+
+  @media (min-width: $bp-tablet) {
+    width: 24.625rem; // 394px
+  }
+
+  @media (min-width: $bp-desktop) {
+    grid-row: 1;
+
+    &:first-child {
+      grid-column: 1;
+      place-self: start end;
+    }
+
+    &:last-child {
+      grid-column: 3;
+      place-self: end start;
+    }
+  }
+}
+
+.hero__content {
+  display: grid;
+  justify-items: center;
+  gap: $space-300;
+  max-width: 28rem; // 448px
+  text-align: center;
+
+  @media (min-width: $bp-desktop) {
+    grid-area: 1 / 2;
+    align-self: center;
+    gap: $space-400;
+  }
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-200;
+}

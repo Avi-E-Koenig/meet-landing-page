@@ -1,0 +1,61 @@
+@use "tokens" as *;
+
+.button {
+  display: inline-flex;
+  gap: $space-50;
+  padding: $space-200 $space-500;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: $black;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+  color: $white;
+  background-color: var(--button-bg);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+
+  // Dark text here: the design's white text is under 3:1 on the lighter hover colors
+  @mixin active {
+    color: $slate-900;
+    background-color: var(--button-bg-active);
+
+    .button__version {
+      color: inherit;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      @include active;
+    }
+  }
+
+  &:focus-visible {
+    @include active;
+
+    outline: 3px solid $slate-900;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.button--cyan {
+  --button-bg: #{$cyan-600};
+  --button-bg-active: #{$cyan-500};
+  --button-version: #{$cyan-300};
+}
+
+.button--purple {
+  --button-bg: #{$purple-600};
+  --button-bg-active: #{$purple-500};
+  --button-version: #{$purple-300};
+}
+
+.button__version {
+  color: var(--button-version);
+}

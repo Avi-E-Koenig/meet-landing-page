@@ -1,0 +1,112 @@
+@use "tokens" as *;
+
+// Vertical line ending in a numbered circle
+.step {
+  display: grid;
+  justify-items: center;
+  font-size: 1rem;
+  font-weight: $black;
+
+  &::before {
+    content: "";
+    width: 1px;
+    height: 5rem; // 80px
+    background-color: $slate-300;
+  }
+}
+
+.step__number {
+  display: grid;
+  place-items: center;
+  width: 3.5rem; // 56px
+  aspect-ratio: 1;
+  border: 1px solid $slate-300;
+  border-radius: 50%;
+  background-color: $white;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: minmax(0, 42.5rem); // 680px
+  justify-content: center;
+  justify-items: center;
+  gap: $space-800;
+  padding: $space-400 $space-400 $space-800;
+
+  @media (min-width: $bp-tablet) {
+    padding-top: $space-700;
+  }
+
+  @media (min-width: $bp-desktop) {
+    grid-template-columns: minmax(0, 70rem); // 1120px
+    padding-inline: $space-1000;
+    padding-bottom: $space-900;
+  }
+}
+
+.features__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-200;
+  width: 100%;
+  padding: 0;
+  list-style: none;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 147.5 / 144;
+    object-fit: cover;
+    border-radius: $radius;
+  }
+
+  @media (min-width: $bp-tablet) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $space-300;
+
+    img {
+      aspect-ratio: 152 / 160;
+    }
+  }
+
+  @media (min-width: $bp-desktop) {
+    gap: $space-400;
+
+    img {
+      aspect-ratio: 1;
+    }
+  }
+}
+
+.features__content {
+  display: grid;
+  justify-items: center;
+  max-width: 31.5rem; // 504px
+  text-align: center;
+
+  h2 {
+    max-width: 27.8125rem; // 445px
+    margin-block: $space-200 $space-400;
+  }
+
+  @media (min-width: $bp-desktop) {
+    max-width: 34rem; // 544px
+  }
+}
+
+.features__eyebrow {
+  font-size: 0.75rem; // 12px
+  font-weight: $black;
+  line-height: 1.1;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: $cyan-600;
+
+  @media (min-width: $bp-tablet) {
+    font-size: 0.875rem; // 14px
+  }
+
+  @media (min-width: $bp-desktop) {
+    font-size: 1rem;
+  }
+}
