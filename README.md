@@ -1,101 +1,110 @@
-# Frontend Mentor - Meet landing page
+# Frontend Mentor - Meet landing page solution
 
-![Design preview for the Meet landing page coding challenge](./preview.jpg)
+This is a solution to the [Meet landing page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/meet-landing-page-rbTDS6OUR). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
+  - [Known trade-offs](#known-trade-offs)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a decent understanding of HTML & CSS.**
+A responsive landing page for a group video chat app, with a hero framed by profile photos, a four-photo features section and a tinted call-to-action banner; the three buttons have matching hover and keyboard focus styles, and "What is it?" jumps to the features section.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this landing page and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout depending on their device's screen size
 - See hover states for interactive elements
 
-### Want some support on the challenge?
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![Meet landing page at desktop width](./screenshot.jpg)
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. You can download the design file on the platform. **Please be sure not to share them with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+- Solution URL: added after submission
+- Repository URL: [github.com/Avi-E-Koenig/meet-landing-page](https://github.com/Avi-E-Koenig/meet-landing-page)
+- Live Site URL: [avi-e-koenig.github.io/meet-landing-page](https://avi-e-koenig.github.io/meet-landing-page/)
 
-All the required assets for this project are in the `/assets` folder. The assets are already exported for the correct screen size and optimized. Some images are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+## My process
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project.
+Colors, type sizes and spacing come from the Figma file. The layout was compared with the mobile, tablet and desktop frames and checked from 320px to 1920px in Chromium, WebKit and Firefox.
 
-## Using AI coding assistants
+### Built with
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+- Semantic HTML5 markup
+- Sass (modules, tokens and mixins)
+- CSS Grid and Flexbox
+- CSS custom properties for the button themes
+- Mobile-first layout with two `em` breakpoints
+- GitHub Actions to compile the Sass and deploy to GitHub Pages
+- Google Fonts (Red Hat Display 500, 900)
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+### Running it locally
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+The compiled CSS is not committed, so build it once before opening `index.html`:
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+```bash
+npm ci
+npm run build # or: npm run dev, to watch
+```
 
-## Building your project
+### What I learned
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+**One set of photos, two layouts.** On mobile and tablet the two groups of faces sit side by side above the title. On desktop they go on either side of it. `display: contents` removes the wrapper there, so each image becomes a grid item of the hero and no markup is duplicated:
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the design files to GitHub. With these premium challenges, please be sure not to share the design files in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+```scss
+.hero__faces {
+  display: flex;
+  justify-content: center;
 
-## Deploying your project
+  @media (min-width: $bp-desktop) {
+    display: contents;
+  }
+}
+```
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+**The tinted photo.** The supplied photo has no tint, so the banner layers a 90% cyan gradient over it. I got the 90% by comparing the photo's tonal range with the Figma render.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+### What tripped me up
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+**The faces row stretched the whole hero.** It is wider than a phone screen on purpose, and as a grid item it widened the only column to 433px at a 375px viewport. The text went off-center and the buttons stopped stacking. `grid-template-columns: minmax(0, 1fr)` lets the column stay at the available width while the photos run off both edges.
 
-## Create a custom `README.md`
+**Large default fonts.** With a 20px browser default font on a 320px screen, the title wrapped to four lines. A `clamp()` size brings it back to two and still gives 40px at 375px.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+### Known trade-offs
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+I kept the design's default colors, and some don't reach the 4.5:1 that WCAG AA asks for: grey body text (3.36:1), white on the cyan button and the small cyan heading (3.22:1), and the "v1.3" labels (2.32:1 on cyan, 2.87:1 on purple). The white text on the cyan banner is in the same range.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+The one place I changed the design is button hover and focus. White text there would be 1.97:1 on cyan and 2.65:1 on purple, so it turns dark instead.
 
-## Submitting your solution
+### Continued development
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+- Offer a higher-contrast palette with `prefers-contrast: more`.
+- Self-host the fonts (subset WOFF2) instead of using Google Fonts.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+### AI Collaboration
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the design files to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-## Sharing your solution
+- I directed the work, chose Sass, and decided how to handle contrast. Claude drafted the markup, Sass, workflow and this README, and read the exact values from the Figma file.
+- Verification was tool-driven: a width sweep in three browser engines (plus Firefox with a 20px default font), side-by-side comparison with the Figma frames, automated hover and keyboard focus checks, and WCAG contrast calculations.
+- The width sweep caught the stretched hero and the four-line title.
 
-There are multiple places you can share your solution:
+## Author
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-**Have fun building!** 🚀
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
